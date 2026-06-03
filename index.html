@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vanitum — Static Test</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f172a; color: #e2e8f0;
+      min-height: 100vh; display: flex;
+      align-items: center; justify-content: center;
+    }
+    .card {
+      background: #1e293b; border: 1px solid #334155;
+      border-radius: 16px; padding: 40px 48px;
+      text-align: center; max-width: 480px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #22c55e20; border: 1px solid #22c55e50;
+      border-radius: 100px; padding: 6px 14px;
+      font-size: 12px; color: #22c55e; margin-bottom: 24px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    h1 { font-size: 26px; font-weight: 700; margin-bottom: 10px; }
+    .sub { font-size: 14px; color: #94a3b8; margin-bottom: 32px; line-height: 1.6; }
+    .meta { font-size: 12px; color: #64748b; }
+    .meta span { display: block; margin-bottom: 6px; }
+    code { background: #0f172a; padding: 2px 7px; border-radius: 4px; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">
+      <span class="dot"></span>
+      Static runtime — deployed
+    </div>
+    <h1>Vanitum Test Suite</h1>
+    <p class="sub">
+      This static site is served directly from nginx.<br>
+      No build step, no runtime — pure HTML/CSS/JS.
+    </p>
+    <div class="meta">
+      <span>Runtime: <code>Static (nginx)</code></span>
+      <span>Served at: <code id="host"></code></span>
+      <span>Loaded at: <code id="ts"></code></span>
+    </div>
+  </div>
+  <script>
+    document.getElementById('host').textContent = location.hostname;
+    document.getElementById('ts').textContent   = new Date().toISOString();
+  </script>
+</body>
+</html>
